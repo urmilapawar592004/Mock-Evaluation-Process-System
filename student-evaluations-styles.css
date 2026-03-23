@@ -1,0 +1,115 @@
+/* Student Evaluations Dashboard Styles */
+
+.evaluations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.evaluation-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e8ed;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.evaluation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.evaluation-card .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.evaluation-card .card-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.evaluation-card .card-body {
+    padding: 20px;
+}
+
+.evaluation-card .score-value {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #28a745;
+}
+
+.evaluation-card .feedback-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e1e8ed;
+}
+
+.evaluation-card .feedback-text {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    margin-top: 8px;
+    font-style: italic;
+    color: #495057;
+    line-height: 1.5;
+}
+
+/* Status Badge Styles */
+.status-badge.completed {
+    background: #28a745;
+    color: white;
+}
+
+.status-badge.pending {
+    background: #ffc107;
+    color: #333;
+}
+
+.status-badge.in-progress {
+    background: #17a2b8;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .evaluations-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .evaluation-card .card-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .evaluation-card .card-body {
+        padding: 15px;
+    }
+}
+
+/* Summary Card for Evaluations */
+.summary-card:last-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.summary-card:last-child .summary-icon {
+    font-size: 2rem;
+}
+
+.summary-card:last-child .summary-info h3 {
+    color: white;
+}
+
+.summary-card:last-child .summary-info p {
+    color: rgba(255, 255, 255, 0.8);
+}

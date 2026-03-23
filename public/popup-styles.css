@@ -1,0 +1,138 @@
+/* Evaluation Exists Popup Styles */
+.evaluation-exists-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.popup-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1999;
+}
+
+.popup-content {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+    z-index: 2001;
+    animation: slideDown 0.3s ease-out;
+}
+
+.popup-header {
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.close-popup {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.close-popup:hover {
+    opacity: 1;
+}
+
+.popup-body {
+    padding: 20px;
+}
+
+.popup-body p {
+    margin: 0 0 20px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-close-popup,
+.btn-view-evaluation {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-close-popup {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-close-popup:hover {
+    background-color: #5a6268;
+}
+
+.btn-view-evaluation {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+}
+
+.btn-view-evaluation:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design for Popup */
+@media (max-width: 480px) {
+    .popup-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .popup-actions {
+        flex-direction: column;
+    }
+    
+    .btn-close-popup,
+    .btn-view-evaluation {
+        width: 100%;
+    }
+}

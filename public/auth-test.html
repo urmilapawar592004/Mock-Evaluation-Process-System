@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Test</title>
+</head>
+<body>
+    <h1>Authentication Test</h1>
+    <button onclick="checkAuth()">Check Authentication Status</button>
+    <button onclick="testLogin()">Test Admin Login</button>
+    <button onclick="testCreateUser()">Test Create Evaluator</button>
+    <div id="results"></div>
+    
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        
+        function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            const results = document.getElementById('results');
+            
+            if (!token) {
+                results.innerHTML = '<p style="color: red;">No token found in localStorage</p>';
+                return;
+            }
+            
+            results.innerHTML = '<p>Token found, checking...</p>';
+            
+            fetch(`${API_BASE}/auth/me`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.user) {
+                    results.innerHTML = `
+                        <h3>✅ Authenticated User:</h3>
+                        <p><strong>ID:</strong> ${data.user.id}</p>
+                        <p><strong>Username:</strong> ${data.user.username}</p>
+                        <p><strong>Role:</strong> ${data.user.role}</p>
+                        <p><strong>Email:</strong> ${data.user.email}</p>
+                        <p><strong>Full Name:</strong> ${data.user.full_name}</p>
+                    `;
+                } else {
+                    results.innerHTML = `<p style="color: red;">❌ ${data.error || 'Authentication failed'}</p>`;
+                }
+            })
+            .catch(error => {
+                results.innerHTML = `<p style="color: red;">❌ Network error: ${error.message}</p>`;
+            });
+        }
+        
+        function testLogin() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Testing admin login...</p>';
+            
+            fetch(`${API_BASE}/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    username: 'admin',
+                    password: 'admin123'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.token) {
+                    localStorage.setItem('authToken', data.token);
+                    results.innerHTML = `
+                        <h3>✅ Login Successful!</h3>
+                        <p>Token stored in localStorage</p>
+                        <p>Token: ${data.token.substring(0, 50)}...</p>
+                    `;
+                    setTimeout(checkAuth, 1000);
+                } else {
+                    results.innerHTML = `<p style="color: red;">❌ Login failed: ${data.error || 'Unknown error'}</p>`;
+                }
+            })
+            .catch(error => {
+                results.innerHTML = `<p style="color: red;">❌ Network error: ${error.message}</p>`;
+            });
+        }
+        
+        function testCreateUser() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                alert('Please login first');
+                return;
+            }
+            
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Testing user creation...</p>';
+            
+            fetch(`${API_BASE}/admin/users/create`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    fullName: 'Test Evaluator',
+                    username: 'testeval123',
+                    email: 'test@eval.com',
+                    password: 'test123',
+                    role: 'evaluator'
+                })
+            })
+            .then(response => {
+                results.innerHTML = `<p>Response status: ${response.status}</p>`;
+                return response.json();
+            })
+            .then(data => {
+                if (data.message) {
+                    results.innerHTML += `<p style="color: green;">✅ ${data.message}</p>`;
+                } else {
+                    results.innerHTML += `<p style="color: red;">❌ ${data.error || 'Unknown error'}</p>`;
+                }
+            })
+            .catch(error => {
+                results.innerHTML = `<p style="color: red;">❌ Network error: ${error.message}</p>`;
+            });
+        }
+    </script>
+</body>
+</html>

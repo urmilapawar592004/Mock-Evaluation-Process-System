@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation System - Login & Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="popup-styles.css">
+    <link rel="stylesheet" href="profile-styles.css">
+    <link rel="stylesheet" href="student-evaluations-enhanced.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Evaluation System</h1>
+                <p>Admin & Evaluator Portal</p>
+                <div class="quick-links">
+                    <a href="evaluator-dashboard.html" class="quick-link">📊 Go to Evaluator Dashboard</a>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="tab-content active" id="login-tab">
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="login-username">Username or Email</label>
+                        <input type="text" id="login-username" name="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-role">Role</label>
+                        <select id="login-role" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                            <option value="evaluator">Evaluator</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+
+                <div class="demo-accounts">
+                    <h3>Demo Accounts</h3>
+                    <div class="demo-account">
+                        <strong>Admin:</strong> admin / admin123
+                    </div>
+                    <div class="demo-account">
+                        <strong>Evaluator:</strong> evaluator1 / eval123
+                    </div>
+                    <div class="demo-account">
+                        <strong>Student:</strong> student1 / student123
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="tab-content" id="register-tab">
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="register-fullname">Full Name</label>
+                        <input type="text" id="register-fullname" name="fullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" name="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" name="confirmPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-role">Role</label>
+                        <select id="register-role" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin (Only one admin allowed)</option>
+                            <option value="evaluator">Evaluator</option>
+                            <option value="student">Student</option>
+                        </select>
+                        <small style="color: #6c757d; font-size: 0.85rem; margin-top: 5px; display: block;">
+                            ⚠️ Note: Only one admin account can be created. Multiple evaluators and students can be registered.
+                        </small>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="message-container"></div>
+
+        <!-- User Dashboard (Hidden initially) -->
+        <div class="dashboard" id="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="user-name"></span>!</h2>
+                <p>Role: <span id="user-role"></span></p>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="user-info">
+                    <h3>User Information</h3>
+                    <div id="user-details"></div>
+                </div>
+                
+                <div id="assignments-content">
+                    <!-- Assignment content will be loaded here -->
+                </div>
+                
+                <div id="admin-section" class="admin-section" style="display: none;">
+                    <h3>Admin Panel</h3>
+                    <div class="admin-controls">
+                        <button class="action-btn" id="viewUsersBtn">👥 View All Users</button>
+                        <button class="action-btn" id="refreshUsersBtn">🔄 Refresh Users</button>
+                        <button class="action-btn" id="addEvaluatorBtn">➕ Add Evaluator</button>
+                        <button class="action-btn" id="addStudentBtn">➕ Add Student</button>
+                        <button class="action-btn" id="manageBatchesBtn">📚 Manage Batches</button>
+                        <button class="action-btn" id="manageTechBtn">💻 Manage Technologies</button>
+                        <button class="action-btn" id="manageAssignmentsBtn">🔗 Manage Assignments</button>
+                        <div class="user-stats" id="userStats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Users:</span>
+                                <span class="stat-value" id="totalUsers">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Students:</span>
+                                <span class="stat-value" id="studentCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Evaluators:</span>
+                                <span class="stat-value" id="evaluatorCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Batches:</span>
+                                <span class="stat-value" id="totalBatches">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Technologies:</span>
+                                <span class="stat-value" id="totalTechnologies">0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Assignment Status Notifications -->
+                        <div id="assignment-notifications" class="assignment-notifications" style="display: none;">
+                            <div class="notification-header">
+                                <h4>📋 Assignment Status</h4>
+                            </div>
+                            <div id="assignment-messages" class="notification-messages">
+                                <!-- Assignment messages will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Management Sections -->
+                    <div id="management-sections" style="display: none;">
+                        <div class="management-tabs">
+                            <button class="tab-btn" data-tab="batches">Batches</button>
+                            <button class="tab-btn" data-tab="technologies">Technologies</button>
+                            <button class="tab-btn" data-tab="assignments">Assignments</button>
+                            <button class="tab-btn" data-tab="evaluation-rounds">Evaluation Rounds</button>
+                            <button class="tab-btn" data-tab="evaluation">Evaluation</button>
+                        </div>
+                        
+                        <!-- Batches Management -->
+                        <div class="tab-content active" id="batches-tab">
+                            <div class="section-header">
+                                <h4>Batch Management</h4>
+                                <button class="action-btn" id="addBatchBtn">➕ Add Batch</button>
+                            </div>
+                            <div id="batches-list"></div>
+                        </div>
+                        
+                        <!-- Technologies Management -->
+                        <div class="tab-content" id="technologies-tab">
+                            <div class="section-header">
+                                <h4>Technology Management</h4>
+                                <button class="action-btn" id="addTechBtn">➕ Add Technology</button>
+                            </div>
+                            <div id="technologies-list"></div>
+                        </div>
+                        
+                        <!-- Assignments Management -->
+                        <div class="tab-content" id="assignments-tab">
+                            <div class="section-header">
+                                <h4>Assignment Management</h4>
+                                <div class="assignment-buttons">
+                                    <button class="action-btn" id="assignStudentBatchBtn">👨‍🎓 Student → Batch</button>
+                                    <button class="action-btn" id="assignEvaluatorBatchBtn">👨‍🏫 Evaluator → Batch</button>
+                                    <button class="action-btn" id="assignStudentTechBtn">👨‍🎓 Student → Technology</button>
+                                    <button class="action-btn" id="assignEvaluatorTechBtn">👨‍🏫 Evaluator → Technology</button>
+                                </div>
+                            </div>
+                            <div id="assignments-list"></div>
+                        </div>
+                        
+                        <!-- Evaluation Rounds Management -->
+                        <div class="tab-content" id="evaluation-rounds-tab">
+                            <div class="section-header">
+                                <h4>Evaluation Rounds Management</h4>
+                                <div class="evaluation-rounds-buttons">
+                                    <button class="action-btn" id="addEvalTypeBtn">➕ Add Evaluation Type</button>
+                                    <button class="action-btn" id="addEvalRoundBtn">➕ Add Evaluation Round</button>
+                                    <button class="action-btn" id="manageEvalAssignmentsBtn">🔗 Manage Evaluator Assignments</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Evaluation Types Section -->
+                            <div class="evaluation-section">
+                                <h5>📋 Evaluation Types</h5>
+                                <div id="evaluation-types-list"></div>
+                            </div>
+                            
+                            <!-- Evaluation Rounds Section -->
+                            <div class="evaluation-section">
+                                <h5>🔄 Evaluation Rounds</h5>
+                                <div id="evaluation-rounds-list"></div>
+                            </div>
+                            
+                            <!-- Evaluator Round Assignments Section -->
+                            <div class="evaluation-section">
+                                <h5>👥 Evaluator Round Assignments</h5>
+                                <div id="evaluator-assignments-list"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Evaluation Management -->
+                        <div class="tab-content" id="evaluation-tab">
+                            <div class="section-header">
+                                <h4>Evaluation Management</h4>
+                            </div>
+                            <div class="evaluation-tabs">
+                                <button class="eval-tab-btn active" data-eval-tab="pending">Pending</button>
+                                <button class="eval-tab-btn" data-eval-tab="completed">Completed</button>
+                                <button class="eval-tab-btn" data-eval-tab="reports">Reports</button>
+                            </div>
+                            
+                            <!-- Pending Evaluations -->
+                            <div class="eval-tab-content active" id="pending-evaluations">
+                                <div class="section-header">
+                                    <h5>📋 Pending Evaluations</h5>
+                                    <div class="filter-controls">
+                                        <select id="pending-filter-batch">
+                                            <option value="">All Batches</option>
+                                        </select>
+                                        <select id="pending-filter-technology">
+                                            <option value="">All Technologies</option>
+                                        </select>
+                                        <button class="action-btn" id="refresh-pending">🔄 Refresh</button>
+                                    </div>
+                                </div>
+                                <div id="pending-evaluations-list"></div>
+                            </div>
+                            
+                            <!-- Completed Evaluations -->
+                            <div class="eval-tab-content" id="completed-evaluations">
+                                <div class="section-header">
+                                    <h5>✅ Completed Evaluations</h5>
+                                    <div class="filter-controls">
+                                        <select id="completed-filter-batch">
+                                            <option value="">All Batches</option>
+                                        </select>
+                                        <select id="completed-filter-technology">
+                                            <option value="">All Technologies</option>
+                                        </select>
+                                        <button class="action-btn" id="refresh-completed">🔄 Refresh</button>
+                                    </div>
+                                </div>
+                                <div id="completed-evaluations-list"></div>
+                            </div>
+                            
+                            <!-- Evaluation Reports -->
+                            <div class="eval-tab-content" id="evaluation-reports">
+                                <div class="section-header">
+                                    <h5>📊 Evaluation Reports</h5>
+                                    <button class="action-btn" id="generate-report-btn">📈 Generate Report</button>
+                                    <button class="action-btn" id="direct-csv-btn" onclick="downloadDirectCSV()">📥 Download CSV Direct</button>
+                                </div>
+                                <div id="evaluation-reports-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="users-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Registration Modals -->
+        <div class="modal" id="addEvaluatorModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Evaluator</h3>
+                    <button class="modal-close" id="closeEvaluatorModal">&times;</button>
+                </div>
+                <form class="modal-form" id="addEvaluatorForm">
+                    <div class="form-group">
+                        <label for="evaluator-fullname">Full Name</label>
+                        <input type="text" id="evaluator-fullname" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evaluator-username">Username</label>
+                        <input type="text" id="evaluator-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evaluator-email">Email</label>
+                        <input type="email" id="evaluator-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evaluator-password">Password</label>
+                        <input type="password" id="evaluator-password" name="password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Evaluator</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="addStudentModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Student</h3>
+                    <button class="modal-close" id="closeStudentModal">&times;</button>
+                </div>
+                <form class="modal-form" id="addStudentForm">
+                    <div class="form-group">
+                        <label for="student-fullname">Full Name</label>
+                        <input type="text" id="student-fullname" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-username">Username</label>
+                        <input type="text" id="student-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">Email</label>
+                        <input type="email" id="student-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-password">Password</label>
+                        <input type="password" id="student-password" name="password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Student</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Batch and Technology Management Modals -->
+        <div class="modal" id="addBatchModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Batch</h3>
+                    <button class="modal-close" id="closeBatchModal">&times;</button>
+                </div>
+                <form class="modal-form" id="addBatchForm">
+                    <div class="form-group">
+                        <label for="batch-name">Batch Name</label>
+                        <input type="text" id="batch-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="batch-description">Description</label>
+                        <textarea id="batch-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="batch-start">Start Date</label>
+                        <input type="date" id="batch-start" name="start_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="batch-end">End Date</label>
+                        <input type="date" id="batch-end" name="end_date" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Batch</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="editBatchModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Batch</h3>
+                    <button class="modal-close" id="closeEditBatchModal">&times;</button>
+                </div>
+                <form class="modal-form" id="editBatchForm">
+                    <input type="hidden" id="edit-batch-id" name="id">
+                    <div class="form-group">
+                        <label for="edit-batch-name">Batch Name</label>
+                        <input type="text" id="edit-batch-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-batch-description">Description</label>
+                        <textarea id="edit-batch-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-batch-start">Start Date</label>
+                        <input type="date" id="edit-batch-start" name="start_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-batch-end">End Date</label>
+                        <input type="date" id="edit-batch-end" name="end_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-batch-active">Status</label>
+                        <select id="edit-batch-active" name="is_active">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Update Batch</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="addTechModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Technology</h3>
+                    <button class="modal-close" id="closeTechModal">&times;</button>
+                </div>
+                <form class="modal-form" id="addTechForm">
+                    <div class="form-group">
+                        <label for="tech-name">Technology Name</label>
+                        <input type="text" id="tech-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tech-description">Description</label>
+                        <textarea id="tech-description" name="description" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Technology</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="editTechModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Technology</h3>
+                    <button class="modal-close" id="closeEditTechModal">&times;</button>
+                </div>
+                <form class="modal-form" id="editTechForm">
+                    <input type="hidden" id="edit-tech-id" name="id">
+                    <div class="form-group">
+                        <label for="edit-tech-name">Technology Name</label>
+                        <input type="text" id="edit-tech-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-tech-description">Description</label>
+                        <textarea id="edit-tech-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-tech-active">Status</label>
+                        <select id="edit-tech-active" name="is_active">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Update Technology</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Assignment Modals -->
+        <div class="modal" id="assignStudentBatchModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Assign Student to Batch</h3>
+                    <button class="modal-close" id="closeAssignStudentBatchModal">&times;</button>
+                </div>
+                <form class="modal-form" id="assignStudentBatchForm">
+                    <div class="form-group">
+                        <label for="assign-student">Student</label>
+                        <select id="assign-student" name="student_id" required>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-batch">Batch</label>
+                        <select id="assign-batch" name="batch_id" required>
+                            <option value="">Select Batch</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Assign Student</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="assignEvaluatorBatchModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Assign Evaluator to Batch</h3>
+                    <button class="modal-close" id="closeAssignEvaluatorBatchModal">&times;</button>
+                </div>
+                <form class="modal-form" id="assignEvaluatorBatchForm">
+                    <div class="form-group">
+                        <label for="assign-evaluator">Evaluator</label>
+                        <select id="assign-evaluator" name="evaluator_id" required>
+                            <option value="">Select Evaluator</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-batch-eval">Batch</label>
+                        <select id="assign-batch-eval" name="batch_id" required>
+                            <option value="">Select Batch</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Assign Evaluator</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="assignStudentTechModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Assign Student to Technology</h3>
+                    <button class="modal-close" id="closeAssignStudentTechModal">&times;</button>
+                </div>
+                <form class="modal-form" id="assignStudentTechForm">
+                    <div class="form-group">
+                        <label for="assign-student-tech">Student</label>
+                        <select id="assign-student-tech" name="student_id" required>
+                            <option value="">Select Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-batch-tech">Batch</label>
+                        <select id="assign-batch-tech" name="batch_id" required>
+                            <option value="">Select Batch</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-technology-student">Technology</label>
+                        <select id="assign-technology-student" name="technology_id" required>
+                            <option value="">Select Technology</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Assign Student</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="assignEvaluatorTechModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Assign Evaluator to Technology</h3>
+                    <button class="modal-close" id="closeAssignEvaluatorTechModal">&times;</button>
+                </div>
+                <form class="modal-form" id="assignEvaluatorTechForm">
+                    <div class="form-group">
+                        <label for="assign-evaluator-tech">Evaluator</label>
+                        <select id="assign-evaluator-tech" name="evaluator_id" required>
+                            <option value="">Select Evaluator</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-batch-tech-eval">Batch</label>
+                        <select id="assign-batch-tech-eval" name="batch_id" required>
+                            <option value="">Select Batch</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-technology-evaluator">Technology</label>
+                        <select id="assign-technology-evaluator" name="technology_id" required>
+                            <option value="">Select Technology</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="auth-btn">Assign Evaluator</button>
+                </form>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+
+    <!-- Batch Students Modal -->
+    <div class="modal" id="batchStudentsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👥 Students in Batch: <span id="batch-name-display"></span></h3>
+                <button class="modal-close" id="closeBatchStudentsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="batch-students-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Evaluation Rounds Modals -->
+    <div class="modal" id="addEvalTypeModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Evaluation Type</h3>
+                <button class="modal-close" id="closeAddEvalTypeModal">&times;</button>
+            </div>
+            <form class="modal-form" id="addEvalTypeForm">
+                <div class="form-group">
+                    <label for="eval-type-name">Type Name</label>
+                    <input type="text" id="eval-type-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="eval-type-description">Description</label>
+                    <textarea id="eval-type-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eval-type-icon">Icon</label>
+                    <input type="text" id="eval-type-icon" name="icon" placeholder="💻">
+                </div>
+                <div class="form-group">
+                    <label for="eval-type-color">Color</label>
+                    <input type="color" id="eval-type-color" name="color" value="#007bff">
+                </div>
+                <button type="submit" class="auth-btn">Create Evaluation Type</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="addEvalRoundModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Evaluation Round</h3>
+                <button class="modal-close" id="closeAddEvalRoundModal">&times;</button>
+            </div>
+            <form class="modal-form" id="addEvalRoundForm">
+                <div class="form-group">
+                    <label for="eval-round-type">Evaluation Type</label>
+                    <select id="eval-round-type" name="evaluation_type_id" required>
+                        <option value="">Select Evaluation Type</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-number">Round Number</label>
+                    <input type="number" id="eval-round-number" name="round_number" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-name">Round Name</label>
+                    <input type="text" id="eval-round-name" name="round_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-description">Description</label>
+                    <textarea id="eval-round-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-start-date">Start Date</label>
+                    <input type="date" id="eval-round-start-date" name="start_date">
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-end-date">End Date</label>
+                    <input type="date" id="eval-round-end-date" name="end_date">
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-status">Status</label>
+                    <select id="eval-round-status" name="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-max-score">Max Score</label>
+                    <input type="number" id="eval-round-max-score" name="max_score" value="100" min="1" max="1000">
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-pass-score">Pass Score</label>
+                    <input type="number" id="eval-round-pass-score" name="pass_score" value="60" min="1" max="1000">
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-duration">Duration (minutes)</label>
+                    <input type="number" id="eval-round-duration" name="duration_minutes" value="60" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="eval-round-instructions">Instructions</label>
+                    <textarea id="eval-round-instructions" name="instructions" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="eval-round-mandatory" name="is_mandatory">
+                        Mandatory Round
+                    </label>
+                </div>
+                <button type="submit" class="auth-btn">Create Evaluation Round</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manage Evaluator Assignments Modal -->
+    <div class="modal" id="manageEvalAssignmentsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Evaluator Assignments</h3>
+                <button class="modal-close" id="closeManageEvalAssignmentsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="section-header">
+                    <h4>Current Assignments</h4>
+                    <button class="action-btn" id="addNewAssignmentBtn">➕ Add New Assignment</button>
+                </div>
+                <div id="evaluator-assignments-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Assignment Modal -->
+    <div class="modal" id="addAssignmentModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Evaluator Assignment</h3>
+                <button class="modal-close" id="closeAddAssignmentModal">&times;</button>
+            </div>
+            <form class="modal-form" id="addAssignmentForm">
+                <div class="form-group">
+                    <label for="assignment-evaluator">Evaluator</label>
+                    <select id="assignment-evaluator" name="evaluator_id" required>
+                        <option value="">Select Evaluator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-round">Evaluation Round</label>
+                    <select id="assignment-round" name="evaluation_round_id" required>
+                        <option value="">Select Evaluation Round</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-batch">Batch</label>
+                    <select id="assignment-batch" name="batch_id" required>
+                        <option value="">Select Batch</option>
+                    </select>
+                </div>
+                <button type="submit" class="auth-btn">Create Assignment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Assignment Modal -->
+    <div id="editAssignmentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Assignment</h3>
+                <button class="modal-close" id="closeEditAssignmentModal">&times;</button>
+            </div>
+            <form id="editAssignmentForm">
+                <input type="hidden" id="edit-assignment-id" name="id">
+                
+                <div class="form-group">
+                    <label for="edit-evaluator-id">Evaluator</label>
+                    <select id="edit-evaluator-id" name="evaluator_id" required>
+                        <option value="">Select Evaluator</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-evaluation-round-id">Evaluation Round</label>
+                    <select id="edit-evaluation-round-id" name="evaluation_round_id" required>
+                        <option value="">Select Round</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-assignment-batch-id">Batch</label>
+                    <select id="edit-assignment-batch-id" name="batch_id" required>
+                        <option value="">Select Batch</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeEditAssignmentModal()">Cancel</button>
+                    <button type="submit" class="auth-btn">Update Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js?v=1.0.1"></script>
+    <script src="evaluator-functions.js?v=1.0.1"></script>
+    <script src="debug-evaluator.js?v=1.0.1"></script>
+    <script src="evaluation-rounds.js?v=1.0.1"></script>
+    <script src="student-evaluations-enhanced.js?v=1.0.1"></script>
+    <script src="student-evaluations-from-table.js?v=1.0.1"></script>
+    <script src="admin-report-generation.js?v=1.0.1"></script>
+    <script src="evaluated-students-report-generation.js?v=1.0.1"></script>
+    <script src="evaluation-management.js?v=1.0.3"></script>
+    <script src="assignment-notifications.js?v=1.0.1"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student-evaluations-enhanced.css">
+    <link rel="stylesheet" href="student-evaluations-from-table.css">
+    <link rel="stylesheet" href="admin-report-generation.css">
+</body>
+<script>
+    // Direct CSV download function
+    function downloadDirectCSV() {
+        console.log('📥 [DIRECT] Downloading CSV directly...');
+        
+        // Create test data
+        const testData = {
+            totalEvaluations: 2,
+            averageScore: 85.5,
+            dataSource: 'evaluated_students table',
+            generatedAt: new Date().toISOString(),
+            evaluations: [
+                {
+                    id: 1,
+                    student_id: 6,
+                    student_name: 'Test Student 1',
+                    evaluator_name: 'Test Evaluator 1',
+                    score: 95,
+                    feedback: 'Excellent work on cloud computing!',
+                    technology_name: 'Cloud Computing',
+                    batch_name: 'Cloud Computing',
+                    evaluated_at: '2026-03-22'
+                },
+                {
+                    id: 2,
+                    student_id: 33,
+                    student_name: 'Test Student 2',
+                    evaluator_name: 'Test Evaluator 2',
+                    score: 76,
+                    feedback: 'Good work on SQL!',
+                    technology_name: 'SQL',
+                    batch_name: 'Database',
+                    evaluated_at: '2026-03-22'
+                }
+            ]
+        };
+        
+        // Create CSV content
+        let csvContent = 'Evaluation ID,Student ID,Student Name,Evaluator ID,Evaluator Name,Technology ID,Technology Name,Batch ID,Batch Name,Score,Status,Evaluated Date,Feedback\n';
+        
+        testData.evaluations.forEach(evaluation => {
+            const row = [
+                evaluation.id || '',
+                evaluation.student_id || '',
+                `"${(evaluation.student_name || '').replace(/"/g, '""')}"`,
+                evaluation.evaluator_id || '',
+                `"${(evaluation.evaluator_name || '').replace(/"/g, '""')}"`,
+                evaluation.technology_id || '',
+                `"${(evaluation.technology_name || '').replace(/"/g, '""')}"`,
+                evaluation.batch_id || '',
+                `"${(evaluation.batch_name || '').replace(/"/g, '""')}"`,
+                evaluation.score || '',
+                evaluation.status || 'Completed',
+                new Date(evaluation.evaluated_at).toLocaleDateString(),
+                `"${(evaluation.feedback || '').replace(/"/g, '""')}"`
+            ].join(',');
+            csvContent += row + '\n';
+        });
+        
+        // Create and download CSV file
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        
+        const filename = `evaluated_students_direct_report_${new Date().toISOString().split('T')[0]}.csv`;
+        
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        console.log('✅ [DIRECT] CSV downloaded successfully:', filename);
+        alert(`CSV file "${filename}" downloaded successfully!`);
+    }
+</script>
+</html>

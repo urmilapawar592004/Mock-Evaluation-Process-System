@@ -1,0 +1,282 @@
+/* Enhanced Student Evaluations Styles */
+
+/* Main Section */
+.evaluations-enhanced-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    border-left: 5px solid #667eea;
+}
+
+.evaluations-enhanced-section h3 {
+    margin: 0 0 20px 0;
+    color: #2c3e50;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Statistics Cards */
+.evaluation-stats-enhanced {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card-enhanced {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card-enhanced:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.stat-card-enhanced h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.stat-card-enhanced .stat-value {
+    font-size: 1.8em;
+    font-weight: bold;
+    display: block;
+}
+
+/* Evaluations List */
+.evaluations-enhanced-list {
+    display: grid;
+    gap: 20px;
+}
+
+/* Individual Evaluation Cards */
+.evaluation-card-enhanced {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #28a745;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.evaluation-card-enhanced:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.evaluation-header-enhanced {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.evaluation-header-enhanced h4 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.evaluation-meta-enhanced {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.score-badge-enhanced {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.score-badge-enhanced.excellent {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+}
+
+.score-badge-enhanced.good {
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    color: #212529;
+}
+
+.score-badge-enhanced.needs-improvement {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+}
+
+.status-badge-enhanced {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-badge-enhanced.completed {
+    background: #28a745;
+    color: white;
+}
+
+.status-badge-enhanced.pending {
+    background: #ffc107;
+    color: #212529;
+}
+
+.status-badge-enhanced.in-progress {
+    background: #17a2b8;
+    color: white;
+}
+
+/* Evaluation Body */
+.evaluation-body-enhanced {
+    color: #555;
+}
+
+.evaluation-details-enhanced p {
+    margin: 8px 0;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.evaluation-details-enhanced strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Feedback Section */
+.evaluation-feedback-enhanced {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #17a2b8;
+}
+
+.evaluation-feedback-enhanced h5 {
+    margin: 0 0 10px 0;
+    color: #2c3e50;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.evaluation-feedback-enhanced p {
+    margin: 0;
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* No Evaluations Message */
+.evaluations-enhanced-container .no-assignments {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+    font-style: italic;
+    background: white;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .evaluations-enhanced-section {
+        margin-top: 20px;
+        padding: 15px;
+    }
+    
+    .evaluation-stats-enhanced {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .stat-card-enhanced {
+        padding: 15px;
+    }
+    
+    .stat-card-enhanced h4 {
+        font-size: 0.8em;
+    }
+    
+    .stat-card-enhanced .stat-value {
+        font-size: 1.5em;
+    }
+    
+    .evaluation-header-enhanced {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .evaluation-meta-enhanced {
+        align-self: flex-start;
+    }
+    
+    .evaluation-card-enhanced {
+        padding: 15px;
+    }
+    
+    .evaluation-details-enhanced p {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .evaluation-stats-enhanced {
+        grid-template-columns: 1fr;
+    }
+    
+    .evaluations-enhanced-section h3 {
+        font-size: 1.2em;
+    }
+    
+    .evaluation-header-enhanced h4 {
+        font-size: 1.1em;
+    }
+    
+    .evaluation-card-enhanced {
+        padding: 12px;
+    }
+    
+    .evaluation-feedback-enhanced {
+        padding: 12px;
+    }
+}
+
+/* Animation for new evaluations */
+.evaluation-card-enhanced {
+    animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger animation for multiple cards */
+.evaluations-enhanced-list .evaluation-card-enhanced:nth-child(1) { animation-delay: 0.1s; }
+.evaluations-enhanced-list .evaluation-card-enhanced:nth-child(2) { animation-delay: 0.2s; }
+.evaluations-enhanced-list .evaluation-card-enhanced:nth-child(3) { animation-delay: 0.3s; }
+.evaluations-enhanced-list .evaluation-card-enhanced:nth-child(4) { animation-delay: 0.4s; }
+.evaluations-enhanced-list .evaluation-card-enhanced:nth-child(5) { animation-delay: 0.5s; }
